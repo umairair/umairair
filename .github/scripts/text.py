@@ -123,8 +123,8 @@ PROJECTS = {
 
 if __name__ == "__main__":
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
-    build("t-resume2", resume, "View my résumé")
+    build("t-resume3", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():
-        build(f"t-{k}2" if k == "gmi" else f"t-{k}", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
+        build(f"t-{k}3" if k == "gmi" else f"t-{k}2", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
     print("ok")
