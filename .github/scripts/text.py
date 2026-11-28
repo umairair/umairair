@@ -114,7 +114,7 @@ def project(title, bullets):
     return f
 
 PROJECTS = {
- "gmi": ("Generalized Minecraft Intelligence", [
+ "gmi": ("General Minecraft Intelligence", [
    "Model-agnostic embodied AI that turns frontier models into autonomous Minecraft players",
    "Closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory",
    "Continual adaptation and multi-agent orchestration, running against a real Minecraft server"]),
@@ -135,5 +135,5 @@ if __name__ == "__main__":
     build("t-resume2", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():
-        build(f"t-{k}", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
+        build(f"t-{k}2" if k == "gmi" else f"t-{k}", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
     print("ok")

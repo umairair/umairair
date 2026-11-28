@@ -10,7 +10,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-projects-dark.svg"><img src="./assets/t-projects-light.svg" width="100%" alt="Some of my favourite projects:"></picture>
 
-<a href="https://github.com/umairair/gmi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-gmi-dark.svg"><img src="./assets/t-gmi-light.svg" width="100%" alt="Generalized Minecraft Intelligence: model-agnostic embodied AI that turns frontier models into autonomous Minecraft players; closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory; continual adaptation and multi-agent orchestration, running against a real Minecraft server."></picture></a>
+<a href="https://github.com/umairair/gmi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-gmi2-dark.svg"><img src="./assets/t-gmi2-light.svg" width="100%" alt="General Minecraft Intelligence: model-agnostic embodied AI that turns frontier models into autonomous Minecraft players; closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory; continual adaptation and multi-agent orchestration, running against a real Minecraft server."></picture></a>
 
 <a href="https://sloverb.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-sloverb-dark.svg"><img src="./assets/t-sloverb-light.svg" width="100%" alt="sloverb.app: the first thing I ever shipped, built because I love slowed + reverb versions of my fav songs; launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month; all audio is processed in real time in the browser with the Web Audio API and WebAssembly."></picture></a>
 
@@ -29,7 +29,7 @@ I'm interested in software engineering, data, AI and cybersecurity. I love build
 
 ### Some of my favourite projects
 
-**[Generalized Minecraft Intelligence](https://github.com/umairair/gmi)**
+**[General Minecraft Intelligence](https://github.com/umairair/gmi)**
 - Model-agnostic embodied AI that turns frontier models into autonomous Minecraft players
 - Closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory
 - Continual adaptation and multi-agent orchestration, running against a real Minecraft server
