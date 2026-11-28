@@ -8,8 +8,8 @@ F = {w: FontProperties(fname=FD + f"FiraSans-{w}.ttf") for w in ["Regular", "Med
 OUT = "assets/"  # run from the repo root
 W = 880
 THEME = {
-  "dark":  dict(fg="#f0f6fc", mute="#9198a1", link="#4493f8", garnet="#e0556b"),
-  "light": dict(fg="#1f2328", mute="#59636e", link="#0969da", garnet="#8f001a"),
+  "dark":  dict(fg="#f0f6fc", mute="#9198a1", link="#4493f8", garnet="#e0556b", iyk="#D48817"),
+  "light": dict(fg="#1f2328", mute="#59636e", link="#0969da", garnet="#8f001a", iyk="#D48817"),
 }
 
 def path_d(s, weight, size, x, y):
@@ -88,6 +88,8 @@ def intro_name(d):
     # no empty band above the name, so it sits right under the header image
     d.items = [(it[0], *it[1:6], it[6] - 6) if it[0] == "t" else (*it[:3], max(0.5, it[3] - 6), *it[4:]) for it in d.items]
     d.y -= 6
+    # iykyk: tiny, in the top-right corner right under the header image, beside the name rather than above it
+    d.items.append(("t", "iykyk", "Regular", 12, "iyk", W - width("iykyk", "Regular", 12) - 2, 10))
 
 def intro_about(d):
     d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=6)
@@ -127,7 +129,7 @@ PROJECTS = {
 
 if __name__ == "__main__":
     # a quiet caption tucked under the header image
-    build("t-name2", intro_name, "Hi, I'm Umair")
+    build("t-name3", intro_name, "Hi, I'm Umair")
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
     build("t-resume", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
