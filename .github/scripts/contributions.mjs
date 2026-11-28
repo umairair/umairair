@@ -10,7 +10,6 @@ const THEMES = {
   light: { text: "#1f2328", mute: "#59636e", levels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"] },
   dark: { text: "#f0f6fc", mute: "#9198a1", levels: ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"] },
 };
-const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
 async function fetchCalendar() {
   const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`;
@@ -45,7 +44,14 @@ function stats(days) {
 export function render(cal, theme) {
   const t = THEMES[theme];
   const days = cal.weeks.flatMap((w) => w.contributionDays);
-  const max = Math.max(1, ...days.map((d) => d.contributionCount));
+  // One huge day would flatten everything else, so heights and shades are
+  // set against the busiest ordinary day (the 95th percentile), and the
+  // greens split this year's active days into four even groups, by count.
+  const counts = days.map((d) => d.contributionCount).filter((n) => n > 0).sort((a, b) => a - b);
+  const at = (q) => counts[Math.min(counts.length - 1, Math.floor(q * counts.length))] ?? 1;
+  const cap = Math.max(1, at(0.95));
+  const cuts = [at(0.25), at(0.5), at(0.75)];
+  const level = (n) => (n === 0 ? 0 : 1 + cuts.filter((c) => n > c).length);
   // a cell's top face is spanned by one week (Wx, Wy) and one day (Dx, Dy)
   const Wx = 14.2, Wy = 3.2, Dx = -6.6, Dy = 5.2, H = 72, top = 56;
   const weeks = cal.weeks.length;
@@ -53,8 +59,9 @@ export function render(cal, theme) {
   const bars = [];
   cal.weeks.forEach((w, wi) => w.contributionDays.forEach((d) => {
     const di = new Date(d.date + "T00:00:00Z").getUTCDay();
-    const h = d.contributionCount ? 3 + H * Math.sqrt(d.contributionCount / max) : 1.5;
-    bars.push({ wi, di, h, c: t.levels[LEVEL[d.contributionLevel] ?? 0] });
+    const n = d.contributionCount;
+    const h = n ? 4 + (H - 4) * Math.min(1, Math.log1p(n) / Math.log1p(cap)) : 1.5;
+    bars.push({ wi, di, h, c: t.levels[level(n)] });
   }));
   // paint back to front
   bars.sort((a, b) => (a.wi + a.di) - (b.wi + b.di) || a.di - b.di);
@@ -76,7 +83,7 @@ export function render(cal, theme) {
   const fmt = (n) => n.toLocaleString("en-US");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" font-family="${font}">
 <text x="0" y="18" font-size="15" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
-<text x="0" y="40" font-size="13" fill="${t.mute}">${st.active} of ${st.total} days · longest streak ${st.longest} days · current streak ${st.current} days</text>
+<text x="0" y="40" font-size="13" fill="${t.mute}">${st.active} days with contributions · longest streak ${st.longest} days · current streak ${st.current} days</text>
 ${g}
 </svg>
 `;
