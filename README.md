@@ -1,37 +1,17 @@
 <img src="./assets/room.webp" width="100%" alt="">
 
-### Hi, I'm Umair 👋
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-intro-dark.svg"><img src="./assets/t-intro-light.svg" width="100%" alt="Hi, I'm Umair. I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot."></picture>
 
-### I'm interested in software engineering, data, AI and cybersecurity, I love building things, and I use GitHub a lot.
+<a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume-dark.svg"><img src="./assets/t-resume-light.svg" width="100%" alt="View my résumé"></picture></a>
 
-### 📄 [View my résumé](./resume.pdf)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-46131923684.svg">
-  <img src="./assets/contributions-light-46131923684.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-46131923684.svg"><img src="./assets/contributions-light-46131923684.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars"></picture>
 
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
-  <img src="./assets/section-projects-light.svg" height="40" alt="Some of my favourite projects:">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-projects-dark.svg"><img src="./assets/t-projects-light.svg" width="100%" alt="Some of my favourite projects:"></picture>
 
-### [Generalized Minecraft Intelligence](https://github.com/umairair/gmi)
+<a href="https://github.com/umairair/gmi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-gmi-dark.svg"><img src="./assets/t-gmi-light.svg" width="100%" alt="Generalized Minecraft Intelligence: model-agnostic embodied AI that turns frontier models into autonomous Minecraft players; closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory; continual adaptation and multi-agent orchestration, running against a real Minecraft server."></picture></a>
 
-- A model-agnostic embodied AI platform that turns frontier models into autonomous Minecraft players
-- Closed-loop perception and control, LLM reasoning, hierarchical planning and persistent memory
-- Continual adaptation and multi-agent orchestration, running against a real Minecraft server
+<a href="https://sloverb.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-sloverb-dark.svg"><img src="./assets/t-sloverb-light.svg" width="100%" alt="sloverb.app: the first thing I ever shipped, built because I love slowed + reverb versions of my fav songs; launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month; all audio is processed in real time in the browser with the Web Audio API and WebAssembly."></picture></a>
 
-### [sloverb.app](https://sloverb.app)
-
-- The first thing I ever shipped, built because I love slowed + reverb versions of my fav songs
-- Launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month
-- All audio is processed in real time in the browser with the Web Audio API and WebAssembly
-
-### [EyeDecide](https://eyedecide.vercel.app)
-
-- My first hackathon win, built solo in 36 hours at cuHacking 6 against 350+ participants
-- Took 3rd for Best Overall Project and the Wolfram Award
-- Real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play
+<a href="https://eyedecide.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-eyedecide-dark.svg"><img src="./assets/t-eyedecide-light.svg" width="100%" alt="EyeDecide: my first hackathon win, built solo in 36 hours at cuHacking 6 against 350+ participants; took 3rd for Best Overall Project and the Wolfram Award; real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play."></picture></a>

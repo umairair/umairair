@@ -79,11 +79,15 @@ export function render(cal, theme) {
   }
   const st = stats(days);
   const W = Math.ceil(ox + weeks * Wx + 2), Ht = Math.ceil(top + H + weeks * Wy + 7 * Dy + 4);
-  const font = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
+  // Fira Sans, the README's typeface, embedded so the graphic matches it everywhere (OFL, fonts/OFL.txt)
+  const here = new URL(".", import.meta.url).pathname;
+  const face = (w, file) => `@font-face{font-family:Fira;font-weight:${w};src:url(data:font/ttf;base64,${readFileSync(here + "fonts/" + file, "utf8").trim()}) format("truetype")}`;
+  const font = "Fira,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
   const fmt = (n) => n.toLocaleString("en-US");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" font-family="${font}">
-<text x="0" y="24" font-size="22" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
-<text x="0" y="54" font-size="17" fill="${t.mute}">Days with contributions: ${st.active} · Longest streak: ${st.longest} days · Current streak: ${st.current} days</text>
+<style>${face(400, "fira-Regular.b64")}${face(600, "fira-SemiBold.b64")}</style>
+<text x="0" y="24" font-size="24" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
+<text x="0" y="56" font-size="19" fill="${t.mute}">Days with contributions: ${st.active} · Longest streak: ${st.longest} days · Current streak: ${st.current} days</text>
 ${g}
 </svg>
 `;
