@@ -13,7 +13,7 @@
 
 <a href="https://sloverb.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-sloverb-dark.svg"><img src="./assets/t-sloverb-light.svg" width="100%" alt="sloverb.app: the first thing I ever shipped, built because I love slowed + reverb versions of my fav songs; launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month; all audio is processed in real time in the browser with the Web Audio API and WebAssembly."></picture></a>
 
-<a href="https://eyedecide.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-eyedecide-dark.svg"><img src="./assets/t-eyedecide-light.svg" width="100%" alt="EyeDecide: my first hackathon win, built solo in 36 hours at cuHacking 6 against 350+ participants; took 3rd for Best Overall Project and the Wolfram Award; real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play."></picture></a>
+<a href="https://eyedecide.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-eyedecide-dark.svg"><img src="./assets/t-eyedecide-light.svg" width="100%" alt="EyeDecide: my first hackathon win, built solo in 36 hours at cuHacking 6 (Carleton University's hackathon) against 350+ participants; took 3rd for Best Overall Project and the Wolfram Award; real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play."></picture></a>
 
 <details>
 <summary>Text version</summary>
@@ -37,7 +37,7 @@ I'm interested in software engineering, data, AI and cybersecurity. I love build
 - All audio is processed in real time in the browser with the Web Audio API and WebAssembly
 
 **[EyeDecide](https://eyedecide.vercel.app)**
-- My first hackathon win, built solo in 36 hours at cuHacking 6 against 350+ participants
+- My first hackathon win, built solo in 36 hours at cuHacking 6 (Carleton University's hackathon) against 350+ participants
 - Took 3rd for Best Overall Project and the Wolfram Award
 - Real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play
 

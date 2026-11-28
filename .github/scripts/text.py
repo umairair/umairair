@@ -113,7 +113,7 @@ PROJECTS = {
    "Launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month",
    "All audio is processed in real time in the browser with the Web Audio API and WebAssembly"]),
  "eyedecide": ("EyeDecide", [
-   "My first hackathon win, built solo in 36 hours at cuHacking 6 against 350+ participants",
+   "My first hackathon win, built solo in 36 hours at cuHacking 6 (Carleton University's hackathon) against 350+ participants",
    "Took 3rd for Best Overall Project and the Wolfram Award",
    "Real-time computer vision on a webcam, with gaze fusion and a classifier that learns during play"]),
 }
