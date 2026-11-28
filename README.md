@@ -7,8 +7,8 @@ I'm interested in software engineering, data, AI and cybersecurity, and I love b
 📄 [View my résumé](./resume.pdf)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
-  <img src="./assets/contributions-light.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=09e145f">
+  <img src="./assets/contributions-light.svg?v=09e145f" width="100%" alt="Contributions over the last year, drawn as 3D bars">
 </picture>
 
 ### Check out my favourite projects:
