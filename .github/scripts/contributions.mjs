@@ -53,7 +53,7 @@ export function render(cal, theme) {
   const cuts = [at(0.25), at(0.5), at(0.75)];
   const level = (n) => (n === 0 ? 0 : 1 + cuts.filter((c) => n > c).length);
   // a cell's top face is spanned by one week (Wx, Wy) and one day (Dx, Dy)
-  const Wx = 14.2, Wy = 3.2, Dx = -6.6, Dy = 5.2, H = 72, top = 84;
+  const Wx = 14.2, Wy = 3.2, Dx = -6.6, Dy = 5.2, H = 72, top = 79;
   const weeks = cal.weeks.length;
   const ox = 7 * -Dx + 2;
   const bars = [];
@@ -86,8 +86,8 @@ export function render(cal, theme) {
   const fmt = (n) => n.toLocaleString("en-US");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" font-family="${font}">
 <style>${face(400, "fira-Regular.b64")}${face(600, "fira-SemiBold.b64")}</style>
-<text x="0" y="24" font-size="24" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
-<text x="0" y="56" font-size="19" fill="${t.mute}">Days with contributions: ${st.active} · Longest streak: ${st.longest} days · Current streak: ${st.current} days</text>
+<text x="0" y="19" font-size="24" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
+<text x="0" y="51" font-size="19" fill="${t.mute}">Days with contributions: ${st.active} · Longest streak: ${st.longest} days · Current streak: ${st.current} days</text>
 ${g}
 </svg>
 `;

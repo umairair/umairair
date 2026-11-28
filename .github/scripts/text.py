@@ -95,6 +95,7 @@ def intro_about(d):
     d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=6)
 
 def resume(d):
+    d.y += 8  # even space above and below the link
     data, w, h = emoji("📄", 22)
     d.text("View my résumé", "Medium", 22, "link", x=32, lh=1.4)
     d.items.append(("img", data, 0, d.y - h - 3, w, h))
@@ -131,7 +132,7 @@ if __name__ == "__main__":
     # a quiet caption tucked under the header image
     build("t-name3", intro_name, "Hi, I'm Umair")
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
-    build("t-resume", resume, "View my résumé")
+    build("t-resume2", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():
         build(f"t-{k}", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))

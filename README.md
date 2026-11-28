@@ -2,7 +2,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-name3-dark.svg"><img src="./assets/t-name3-light.svg" width="100%" alt="Hi, I'm Umair (iykyk)"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-about-dark.svg"><img src="./assets/t-about-light.svg" width="100%" alt="I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot."></picture>
 
-<a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume-dark.svg"><img src="./assets/t-resume-light.svg" width="100%" alt="View my résumé"></picture></a>
+<a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume2-dark.svg"><img src="./assets/t-resume2-light.svg" width="100%" alt="View my résumé"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-46134962055.svg"><img src="./assets/contributions-light-46134962055.svg" width="100%" alt="2,354 contributions in the last year. Days with contributions: 313. Longest streak: 82 days. Current streak: 4 days."></picture>
 
