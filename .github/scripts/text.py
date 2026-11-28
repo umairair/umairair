@@ -113,7 +113,7 @@ PROJECTS = {
    "Continual adaptation and multi-agent orchestration, running against a real Minecraft server"]),
  "sloverb": ("sloverb.app", [
    "The first thing I ever shipped, built because I love slowed + reverb versions of my fav songs",
-   "Launched in Feb 2025, promoted on a subreddit, and reached 10,000+ uses in a month",
+   "Reached 10,000+ uses in its first month, after a Feb 2025 launch promoted on a subreddit",
    "All audio is processed in real time in the browser with the Web Audio API and WebAssembly"]),
  "eyedecide": ("EyeDecide", [
    "My first hackathon win, built solo in 36 hours at cuHacking 6 (Carleton University's hackathon) against 350+ participants",
@@ -126,5 +126,5 @@ if __name__ == "__main__":
     build("t-resume3", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():
-        build(f"t-{k}3" if k == "gmi" else f"t-{k}2", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
+        build(f"t-{k}3" if k == "gmi" else f"t-{k}3" if k == "sloverb" else f"t-{k}2", project(title, bullets), title + ". " + " ".join(b + "." for b in bullets))
     print("ok")
