@@ -63,6 +63,9 @@ class Doc:
             if it[0] == "t":
                 _, ln, wgt, size, color, x, base = it
                 out.append(f'<path fill="{t[color]}" d="{path_d(ln, wgt, size, x, base)}"/>')
+                if color == "link":  # underline links so they read as clickable
+                    th = max(1.5, size * 0.07)
+                    out.append(f'<rect x="{x:.1f}" y="{base + size * 0.14:.1f}" width="{width(ln, wgt, size):.1f}" height="{th:.1f}" rx="{th/2:.1f}" fill="{t[color]}"/>')
             elif it[0] == "img":
                 _, data, x, y, w, h_ = it
                 out.append(f'<image href="data:image/png;base64,{data}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h_:.1f}"/>')
