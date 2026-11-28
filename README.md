@@ -4,7 +4,7 @@
 
 <a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume-dark.svg"><img src="./assets/t-resume-light.svg" width="100%" alt="View my résumé"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-46131923684.svg"><img src="./assets/contributions-light-46131923684.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-46132609356.svg"><img src="./assets/contributions-light-46132609356.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars"></picture>
 
 ---
 
