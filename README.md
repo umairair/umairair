@@ -13,7 +13,10 @@
 
 ---
 
-### Check out my favourite projects:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-title-dark.svg">
+  <img src="./assets/projects-title-light.svg" height="40" alt="Check out my favourite projects:">
+</picture>
 
 ### [Generalized Minecraft Intelligence](https://github.com/umairair/gmi)
 
