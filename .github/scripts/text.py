@@ -8,8 +8,8 @@ F = {w: FontProperties(fname=FD + f"FiraSans-{w}.ttf") for w in ["Regular", "Med
 OUT = "assets/"  # run from the repo root
 W = 880
 THEME = {
-  "dark":  dict(fg="#f0f6fc", mute="#9198a1", link="#4493f8"),
-  "light": dict(fg="#1f2328", mute="#59636e", link="#0969da"),
+  "dark":  dict(fg="#f0f6fc", mute="#9198a1", link="#4493f8", garnet="#e0556b"),
+  "light": dict(fg="#1f2328", mute="#59636e", link="#0969da", garnet="#8f001a"),
 }
 
 def path_d(s, weight, size, x, y):
@@ -56,9 +56,9 @@ class Doc:
             s.y += size * lh
             s.items.append(("t", ln, weight, size, color, x, s.y - size * (lh - 1) / 2 - size * 0.22))
         return lines
-    def svg(s, t, alt, pad=4):
+    def svg(s, t, alt, pad=2, w=W):
         h = s.y + pad
-        out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 0 {W} {h:.0f}" role="img"><title>{html.escape(alt)}</title>']
+        out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}" role="img"><title>{html.escape(alt)}</title>']
         for it in s.items:
             if it[0] == "t":
                 _, ln, wgt, size, color, x, base = it
@@ -66,22 +66,42 @@ class Doc:
             elif it[0] == "img":
                 _, data, x, y, w, h_ = it
                 out.append(f'<image href="data:image/png;base64,{data}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h_:.1f}"/>')
+            elif it[0] == "pill":
+                _, x, y, w, h_, label, size = it
+                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h_:.1f}" rx="{h_/2:.1f}" fill="#8f001a"/>')
+                out.append(f'<path fill="#ffffff" d="{path_d(label, "SemiBold", size, x + h_*0.55, y + h_/2 + size*0.35)}"/>')
             elif it[0] == "dot":
                 _, x, y, r, color = it
                 out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{t[color]}"/>')
         out.append("</svg>")
         return "\n".join(out)
 
-def build(name, fn, alt):
+def build(name, fn, alt, w=W):
     for mode, t in THEME.items():
         d = Doc(); fn(d)
-        open(OUT + f"{name}-{mode}.svg", "w").write(d.svg(t, alt))
+        open(OUT + f"{name}-{mode}.svg", "w").write(d.svg(t, alt, w=w))
 
-def intro(d):
+# The intro is three images so the uOttawa line can carry its own link.
+def intro_name(d):
     d.text("Hi, I'm Umair", "SemiBold", 36, "fg", lh=1.3)
     data, w, h = emoji("👋", 36)
     d.items.append(("img", data, width("Hi, I'm Umair", "SemiBold", 36) + 12, d.y - h - 4, w, h))
-    d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=10)
+
+def intro_about(d):
+    d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=6)
+
+SCHOOL_LEAD = "Computer Science student at "
+
+def intro_school(d):
+    size, lh = 22, 1.5
+    d.y += 14 + size * lh  # a little room between the two parts of the intro
+    base = d.y - size * (lh - 1) / 2 - size * 0.22
+    d.items.append(("t", SCHOOL_LEAD, "Regular", size, "fg", 0, base))
+    d.items.append(("t", "uOttawa", "SemiBold", size, "garnet", width(SCHOOL_LEAD, "Regular", size), base))
+
+def intro_rest(d):
+    d.text("Data Engineer Intern at PSPC, Government of Canada", "Regular", 22, "fg", lh=1.5)
+    d.text("Previously Cybersecurity Assessor Intern at PSPC", "Regular", 22, "fg", lh=1.5)
 
 def resume(d):
     data, w, h = emoji("📄", 22)
@@ -117,7 +137,12 @@ PROJECTS = {
 }
 
 if __name__ == "__main__":
-    build("t-intro", intro, "Hi, I'm Umair. I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
+    build("t-name", intro_name, "Hi, I'm Umair")
+    build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
+    # only as wide as its words, so just the words are the link (README: width = this / 880)
+    build("t-school2", intro_school, "Computer Science student at uOttawa",
+          w=width(SCHOOL_LEAD, "Regular", 22) + width("uOttawa", "SemiBold", 22) + 2)
+    build("t-roles2", intro_rest, "Data Engineer Intern at PSPC, Government of Canada. Previously Cybersecurity Assessor Intern at PSPC.")
     build("t-resume", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():

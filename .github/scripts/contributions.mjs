@@ -101,4 +101,16 @@ if (process.argv[2] === "--sample") {
   const cal = await fetchCalendar();
   mkdirSync(OUT, { recursive: true });
   for (const th of Object.keys(THEMES)) writeFileSync(`${OUT}/contributions-${th}.svg`, render(cal, th));
+  describe(cal);
+}
+
+// Put the same numbers into the README as text, for screen readers and AI agents:
+// the graphic's alt text, and the line between the stats markers in the text version.
+function describe(cal) {
+  const st = stats(cal.weeks.flatMap((w) => w.contributionDays));
+  const line = `${cal.totalContributions.toLocaleString("en-US")} contributions in the last year. Days with contributions: ${st.active}. Longest streak: ${st.longest} days. Current streak: ${st.current} days.`;
+  let md = readFileSync("README.md", "utf8");
+  md = md.replace(/(contributions-light-[^"]*\.svg" width="100%" alt=")[^"]*"/, `$1${line}"`);
+  md = md.replace(/(<!-- stats -->)[\s\S]*?(<!-- \/stats -->)/, `$1${line}$2`);
+  writeFileSync("README.md", md);
 }
