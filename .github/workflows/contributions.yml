@@ -25,13 +25,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
-      - name: Point the README at this version, so no cached copy is shown
-        run: sed -i -E "s#(contributions-(dark|light)\.svg)(\?v=[0-9a-z]+)?#\1?v=${GITHUB_RUN_ID}#g" README.md
-      - name: Commit if changed
+      - name: Publish under a new file name when it changed, so no cached copy is shown
         run: |
+          old=$(ls assets/contributions-dark-*.svg 2>/dev/null | head -1)
+          if [ -n "$old" ] && cmp -s "$old" assets/contributions-dark.svg; then
+            rm assets/contributions-dark.svg assets/contributions-light.svg
+            exit 0
+          fi
+          git rm -q --ignore-unmatch 'assets/contributions-dark-*.svg' 'assets/contributions-light-*.svg'
+          for t in dark light; do mv assets/contributions-$t.svg assets/contributions-$t-$GITHUB_RUN_ID.svg; done
+          sed -i -E "s#contributions-(dark|light)(-[0-9]+)?\.svg(\?v=[0-9a-z]+)?#contributions-\1-$GITHUB_RUN_ID.svg#g" README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions-*.svg
-          git diff --cached --quiet && exit 0
-          git add README.md
-          git diff --cached --quiet || (git commit -m "Update contributions" && git push)
+          git add -A assets README.md
+          git commit -m "Update contributions"
+          git push
