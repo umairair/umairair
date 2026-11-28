@@ -1,6 +1,5 @@
 <img src="./assets/room.webp" width="100%" alt="">
-<img src="./assets/t-iykyk.svg" width="100%" alt="iykyk">
-
+<img src="./assets/t-iykyk2.svg" width="100%" alt="iykyk">
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-name-dark.svg"><img src="./assets/t-name-light.svg" width="100%" alt="Hi, I'm Umair"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-about-dark.svg"><img src="./assets/t-about-light.svg" width="100%" alt="I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot."></picture>
 
