@@ -123,6 +123,13 @@ PROJECTS = {
 }
 
 if __name__ == "__main__":
+    # a quiet caption tucked under the header image
+    if True:  # same colour in both themes, so one file
+        size = 15
+        x = W - width("iykyk", "Regular", size) - 2
+        open(OUT + "t-iykyk.svg", "w").write(
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="20" viewBox="0 0 {W} 20" role="img"><title>iykyk</title>'
+            f'<path fill="#D48817" d="{path_d("iykyk", "Regular", size, x, 14)}"/></svg>')
     build("t-name", intro_name, "Hi, I'm Umair")
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
     build("t-resume", resume, "View my résumé")
