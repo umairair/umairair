@@ -81,16 +81,6 @@ def build(name, fn, alt, w=W):
         d = Doc(); fn(d)
         open(OUT + f"{name}-{mode}.svg", "w").write(d.svg(t, alt, w=w))
 
-def intro_name(d):
-    d.text("Hi, I'm Umair", "SemiBold", 36, "fg", lh=1.3)
-    data, w, h = emoji("👋", 36)
-    d.items.append(("img", data, width("Hi, I'm Umair", "SemiBold", 36) + 12, d.y - h - 4, w, h))
-    # no empty band above the name, so it sits right under the header image
-    d.items = [(it[0], *it[1:6], it[6] - 6) if it[0] == "t" else (*it[:3], max(0.5, it[3] - 6), *it[4:]) for it in d.items]
-    d.y -= 6
-    # iykyk: tiny, in the top-right corner right under the header image, beside the name rather than above it
-    d.items.append(("t", "iykyk", "Regular", 12, "iyk", W - width("iykyk", "Regular", 12) - 2, 9))
-
 def intro_about(d):
     d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=6)
 
@@ -129,8 +119,6 @@ PROJECTS = {
 }
 
 if __name__ == "__main__":
-    # a quiet caption tucked under the header image
-    build("t-name4", intro_name, "Hi, I'm Umair")
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
     build("t-resume2", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
