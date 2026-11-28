@@ -2,8 +2,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-name-dark.svg"><img src="./assets/t-name-light.svg" width="100%" alt="Hi, I'm Umair"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-about-dark.svg"><img src="./assets/t-about-light.svg" width="100%" alt="I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot."></picture>
-<a href="https://www.linkedin.com/school/uottawa/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-school2-dark.svg"><img src="./assets/t-school2-light.svg" width="43.1%" alt="Computer Science student at uOttawa"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-roles2-dark.svg"><img src="./assets/t-roles2-light.svg" width="100%" alt="Data Engineer Intern at PSPC, Government of Canada. Previously Cybersecurity Assessor Intern at PSPC."></picture>
 
 <a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume-dark.svg"><img src="./assets/t-resume-light.svg" width="100%" alt="View my résumé"></picture></a>
 
@@ -25,10 +23,6 @@
 ### Hi, I'm Umair
 
 I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.
-
-Computer Science student at [uOttawa](https://www.linkedin.com/school/uottawa/)  
-Data Engineer Intern at PSPC, Government of Canada  
-Previously Cybersecurity Assessor Intern at PSPC
 
 [View my résumé](./resume.pdf)
 

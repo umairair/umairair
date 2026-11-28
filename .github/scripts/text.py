@@ -81,7 +81,6 @@ def build(name, fn, alt, w=W):
         d = Doc(); fn(d)
         open(OUT + f"{name}-{mode}.svg", "w").write(d.svg(t, alt, w=w))
 
-# The intro is three images so the uOttawa line can carry its own link.
 def intro_name(d):
     d.text("Hi, I'm Umair", "SemiBold", 36, "fg", lh=1.3)
     data, w, h = emoji("👋", 36)
@@ -89,19 +88,6 @@ def intro_name(d):
 
 def intro_about(d):
     d.text("I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.", "Regular", 22, "fg", gap_before=6)
-
-SCHOOL_LEAD = "Computer Science student at "
-
-def intro_school(d):
-    size, lh = 22, 1.5
-    d.y += 14 + size * lh  # a little room between the two parts of the intro
-    base = d.y - size * (lh - 1) / 2 - size * 0.22
-    d.items.append(("t", SCHOOL_LEAD, "Regular", size, "fg", 0, base))
-    d.items.append(("t", "uOttawa", "SemiBold", size, "garnet", width(SCHOOL_LEAD, "Regular", size), base))
-
-def intro_rest(d):
-    d.text("Data Engineer Intern at PSPC, Government of Canada", "Regular", 22, "fg", lh=1.5)
-    d.text("Previously Cybersecurity Assessor Intern at PSPC", "Regular", 22, "fg", lh=1.5)
 
 def resume(d):
     data, w, h = emoji("📄", 22)
@@ -139,10 +125,6 @@ PROJECTS = {
 if __name__ == "__main__":
     build("t-name", intro_name, "Hi, I'm Umair")
     build("t-about", intro_about, "I'm interested in software engineering, data, AI and cybersecurity. I love building things, and I use GitHub a lot.")
-    # only as wide as its words, so just the words are the link (README: width = this / 880)
-    build("t-school2", intro_school, "Computer Science student at uOttawa",
-          w=width(SCHOOL_LEAD, "Regular", 22) + width("uOttawa", "SemiBold", 22) + 2)
-    build("t-roles2", intro_rest, "Data Engineer Intern at PSPC, Government of Canada. Previously Cybersecurity Assessor Intern at PSPC.")
     build("t-resume", resume, "View my résumé")
     build("t-projects", section, "Some of my favourite projects:")
     for k, (title, bullets) in PROJECTS.items():
