@@ -83,7 +83,7 @@ export function render(cal, theme) {
   const fmt = (n) => n.toLocaleString("en-US");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" font-family="${font}">
 <text x="0" y="24" font-size="22" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
-<text x="0" y="54" font-size="17" fill="${t.mute}">${st.active} days with contributions · longest streak ${st.longest} days · current streak ${st.current} days</text>
+<text x="0" y="54" font-size="17" fill="${t.mute}">Days with contributions: ${st.active} · Longest streak: ${st.longest} days · Current streak: ${st.current} days</text>
 ${g}
 </svg>
 `;
