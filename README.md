@@ -2,7 +2,7 @@
 
 ### Hi, I'm Umair 👋
 
-### I'm interested in software engineering, data, AI and cybersecurity, and I love building things.
+### I'm interested in software engineering, data, AI and cybersecurity, I love building things, and I use GitHub a lot.
 
 ### 📄 [View my résumé](./resume.pdf)
 
@@ -14,8 +14,8 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-title-dark.svg">
-  <img src="./assets/projects-title-light.svg" height="40" alt="Check out my favourite projects:">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
+  <img src="./assets/section-projects-light.svg" height="40" alt="Some of my favourite projects:">
 </picture>
 
 ### [Generalized Minecraft Intelligence](https://github.com/umairair/gmi)
