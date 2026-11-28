@@ -1,0 +1,93 @@
+// Draws the last year of contributions as 3D bars, in GitHub's own greens,
+// light and dark. Run daily by .github/workflows/contributions.yml.
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+
+const user = process.env.GH_USER;
+const token = process.env.GITHUB_TOKEN;
+const OUT = "assets";
+
+const THEMES = {
+  light: { text: "#1f2328", mute: "#59636e", levels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"] },
+  dark: { text: "#f0f6fc", mute: "#9198a1", levels: ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"] },
+};
+const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+
+async function fetchCalendar() {
+  const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`;
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { login: user } }),
+  });
+  const json = await res.json();
+  if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? json));
+  return json.data.user.contributionsCollection.contributionCalendar;
+}
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f));
+  return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function stats(days) {
+  let longest = 0, run = 0, active = 0;
+  for (const d of days) {
+    if (d.contributionCount > 0) { run++; active++; longest = Math.max(longest, run); } else run = 0;
+  }
+  // today may not have a commit yet, so the current streak can end yesterday
+  let current = 0, i = days.length - 1;
+  if (days[i]?.contributionCount === 0) i--;
+  for (; i >= 0 && days[i].contributionCount > 0; i--) current++;
+  return { longest, current, active, total: days.length };
+}
+
+export function render(cal, theme) {
+  const t = THEMES[theme];
+  const days = cal.weeks.flatMap((w) => w.contributionDays);
+  const max = Math.max(1, ...days.map((d) => d.contributionCount));
+  // a cell's top face is spanned by one week (Wx, Wy) and one day (Dx, Dy)
+  const Wx = 14.2, Wy = 3.2, Dx = -6.6, Dy = 5.2, H = 72, top = 56;
+  const weeks = cal.weeks.length;
+  const ox = 7 * -Dx + 2;
+  const bars = [];
+  cal.weeks.forEach((w, wi) => w.contributionDays.forEach((d) => {
+    const di = new Date(d.date + "T00:00:00Z").getUTCDay();
+    const h = d.contributionCount ? 3 + H * Math.sqrt(d.contributionCount / max) : 1.5;
+    bars.push({ wi, di, h, c: t.levels[LEVEL[d.contributionLevel] ?? 0] });
+  }));
+  // paint back to front
+  bars.sort((a, b) => (a.wi + a.di) - (b.wi + b.di) || a.di - b.di);
+  const poly = (pts, fill) => `<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="${fill}"/>`;
+  let g = "";
+  for (const { wi, di, h, c } of bars) {
+    // each cell sits inside its slot with a small gap, like GitHub's squares
+    const k = 0.84, m = (1 - k) / 2;
+    const x = ox + (wi + m) * Wx + (di + m) * Dx, y = top + H + (wi + m) * Wy + (di + m) * Dy;
+    const A = [x, y], B = [x + k * Wx, y + k * Wy], C = [x + k * (Wx + Dx), y + k * (Wy + Dy)], E = [x + k * Dx, y + k * Dy];
+    const up = ([px, py]) => [px, py - h];
+    g += poly([up(E), up(C), C, E], shade(c, 0.78));
+    g += poly([up(B), up(C), C, B], shade(c, 0.62));
+    g += poly([up(A), up(B), up(C), up(E)], c);
+  }
+  const st = stats(days);
+  const W = Math.ceil(ox + weeks * Wx + 2), Ht = Math.ceil(top + H + weeks * Wy + 7 * Dy + 4);
+  const font = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
+  const fmt = (n) => n.toLocaleString("en-US");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" font-family="${font}">
+<text x="0" y="18" font-size="15" font-weight="600" fill="${t.text}">${fmt(cal.totalContributions)} contributions in the last year</text>
+<text x="0" y="40" font-size="13" fill="${t.mute}">${st.active} of ${st.total} days · longest streak ${st.longest} days · current streak ${st.current} days</text>
+${g}
+</svg>
+`;
+}
+
+if (process.argv[2] === "--sample") {
+  const cal = JSON.parse(readFileSync(process.argv[3], "utf8"));
+  mkdirSync(OUT, { recursive: true });
+  for (const th of Object.keys(THEMES)) writeFileSync(`${OUT}/contributions-${th}.svg`, render(cal, th));
+} else if (import.meta.url === `file://${process.argv[1]}`) {
+  const cal = await fetchCalendar();
+  mkdirSync(OUT, { recursive: true });
+  for (const th of Object.keys(THEMES)) writeFileSync(`${OUT}/contributions-${th}.svg`, render(cal, th));
+}

@@ -7,8 +7,8 @@ I'm interested in software engineering, data, AI and cybersecurity, and I love b
 📄 [View my résumé](./resume.pdf)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=umairair&hide_border=true&background=00000000&date_format=M%20j%5B%2C%20Y%5D&stroke=30363d&ring=39d353&fire=39d353&currStreakNum=f0f6fc&sideNums=f0f6fc&currStreakLabel=39d353&sideLabels=9198a1&dates=9198a1">
-  <img src="https://streak-stats.demolab.com?user=umairair&hide_border=true&background=00000000&date_format=M%20j%5B%2C%20Y%5D&stroke=d1d9e0&ring=216e39&fire=216e39&currStreakNum=1f2328&sideNums=1f2328&currStreakLabel=216e39&sideLabels=59636e&dates=59636e" alt="Total contributions, current streak and longest streak">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+  <img src="./assets/contributions-light.svg" width="100%" alt="Contributions over the last year, drawn as 3D bars">
 </picture>
 
 ### Check out my favourite projects:
