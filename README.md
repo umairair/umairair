@@ -4,7 +4,7 @@ I'm interested in software engineering, data, AI and cybersecurity, and I love b
 
 📄 [View my résumé](./resume.pdf)
 
-### Check out my favourite projects
+### Check out my favourite projects:
 
 **[gmi](https://github.com/umairair/gmi)**  
 A model-agnostic embodied AI platform that turns frontier models into autonomous Minecraft players, through closed-loop perception and control, LLM-driven reasoning, hierarchical planning, persistent memory, continual adaptation and multi-agent orchestration.
