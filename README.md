@@ -3,7 +3,7 @@
 
 <a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume3-dark.svg"><img src="./assets/t-resume3-light.svg" width="100%" alt="View my résumé"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-48144385583.svg"><img src="./assets/contributions-light-48144385583.svg" width="100%" alt="2,475 contributions in the last year. Days with contributions: 312. Longest streak: 82 days. Current streak: 14 days."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-48421993431.svg"><img src="./assets/contributions-light-48421993431.svg" width="100%" alt="2,478 contributions in the last year. Days with contributions: 313. Longest streak: 82 days. Current streak: 15 days."></picture>
 
 ---
 
@@ -22,7 +22,7 @@ I'm interested in software engineering, data, AI and cybersecurity. I love build
 
 [View my résumé](./resume.pdf)
 
-<!-- stats -->2,475 contributions in the last year. Days with contributions: 312. Longest streak: 82 days. Current streak: 14 days.<!-- /stats -->
+<!-- stats -->2,478 contributions in the last year. Days with contributions: 313. Longest streak: 82 days. Current streak: 15 days.<!-- /stats -->
 
 ### Some of my favourite projects
 
