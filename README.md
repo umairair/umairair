@@ -3,7 +3,7 @@
 
 <a href="./resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/t-resume3-dark.svg"><img src="./assets/t-resume3-light.svg" width="100%" alt="View my résumé"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-49868029050.svg"><img src="./assets/contributions-light-49868029050.svg" width="100%" alt="2,470 contributions in the last year. Days with contributions: 315. Longest streak: 82 days. Current streak: 22 days."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark-50076156051.svg"><img src="./assets/contributions-light-50076156051.svg" width="100%" alt="2,470 contributions in the last year. Days with contributions: 315. Longest streak: 82 days. Current streak: 22 days."></picture>
 
 ---
 
